@@ -274,8 +274,7 @@ nav a:is(:hover, [aria-current]):after {
     radial-gradient(ellipse 43% 60% at 77% 40%, #07554f 0%, #0c3835 40%, transparent 80%),
     radial-gradient(ellipse 43% 60% at 7% 8%, #112521, transparent 78%),
     radial-gradient(ellipse 35% 34% at 86% 83%, #33283e, transparent 92%), #111211;
-  height: clamp(max(690px, 52vw), 94svh, 980px);
-  max-height: 980px;
+  min-height: min(980px, clamp(max(690px, 52vw), 94svh, 980px));
 }
 .hero-grid {
   height: 100%;
@@ -1314,7 +1313,7 @@ footer {
     grid-template-columns: 53% 47%;
   }
   .hero {
-    height: clamp(655px, 89svh, 795px);
+    min-height: clamp(655px, 89svh, 795px);
   }
   .facts {
     width: 97%;
@@ -1485,7 +1484,7 @@ footer {
     text-transform: none;
   }
   .hero {
-    height: auto;
+    min-height: 0;
     border-radius: 0 0 46px 46px;
     background:
       radial-gradient(ellipse 80% 43% at 56% 74%, #065049 0%, #0d3330 48%, transparent 86%),
@@ -1878,13 +1877,18 @@ footer {
     font-size: min(4.6vw, 18px);
   }
   .hang {
-    height: 410px;
+    height: auto;
     width: 100%;
-    margin: 26px 0;
-    overflow: hidden;
+    margin: 26px 0 44px;
+  }
+  .hang .pass {
+    position: relative;
+    inset: auto;
+    translate: none;
+    margin-inline: auto;
   }
   .strap {
-    height: 109px;
+    height: 93px;
     font-size: 9px;
     letter-spacing: 0.06em;
   }
@@ -2019,9 +2023,13 @@ footer {
 }
 @media (min-width: 801px) {
   .hero-grid {
-    grid-template-rows: minmax(0, 1fr);
+    height: auto;
+    min-height: inherit;
+    padding-top: calc(var(--nav) + 32px);
+    grid-template-rows: 1fr;
   }
   .artwork {
+    min-height: 0;
     width: min(108%, 74svh);
     min-width: min(100%, 520px);
   }
