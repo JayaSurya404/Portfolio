@@ -1,32 +1,13 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
-
-# Next.js build output
-/.next/
-/out/
-
-# Production
-/build
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Local environment variables
-.env*.local
-.env
-
-# Vercel
-.vercel
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# OS files
+node_modules/
+.render/
+dist/
+*.local
 .DS_Store
+Open-Preview.html
+.env
+.env.*
+!.env.example
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
 Thumbs.db
