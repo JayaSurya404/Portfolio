@@ -1,3 +1,4 @@
+import { projectLinks } from '@/projectLinks'
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight, List, PanelsTopLeft, Github, X } from 'lucide-react'
@@ -81,16 +82,23 @@ export function ProjectDialog({
               </ol>
             </div>
           </motion.div>
-          <div className="case-footer flex justify-between items-center">
+          <div className="case-footer flex flex-wrap items-center gap-3">
             <Button asChild className="rounded-full h-11">
-              <a href={profile.github + '/' + current.repo} target="_blank" rel="noreferrer">
-                <Github />
-                View source
+              <a href={projectLinks[current.repo]} target="_blank" rel="noopener noreferrer">
+                {current.repo === 'classmate-ai' ? 'Install guide' : 'Vercel'}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="rounded-full h-11">
+              <a href={profile.github + '/' + current.repo} target="_blank" rel="noopener noreferrer">
+                <Github aria-hidden="true" />
+                GitHub
               </a>
             </Button>
             {group.length > 1 && (
               <Button
                 variant="ghost"
+                className="w-full sm:w-auto sm:ml-auto"
                 onClick={() => {
                   choose(group[(group.indexOf(current) + 1) % group.length])
                   scroll.current?.scrollTo({ top: 0, behavior: 'instant' })
